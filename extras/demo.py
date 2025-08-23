@@ -92,7 +92,7 @@ class DemoApp(App):
                 pad_bottom=1)
             await self.run_effect(effect)
         elif key in ["s", "S"]:
-            effect = Scanline(self.effect_holder, seconds=4,
+            effect = Scanline(self.effect_holder, thickness=4, seconds=4,
                 callback=self.update_count, pad_left=1, pad_right=1, pad_top=1,
                 pad_bottom=1)
             await self.run_effect(effect)

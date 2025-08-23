@@ -44,7 +44,8 @@ class Scanline(Container, PaddingMixin):
         if pause is not None:
             self.pause = pause
         else:
-            self.pause = seconds / (2 * (self.width * self.height))
+            frames = 2 * self.width * (self.height / thickness)
+            self.pause = seconds / frames
 
     def compose(self):
         snake = Label("")
@@ -80,8 +81,6 @@ class Scanline(Container, PaddingMixin):
 
         # Start eating from left to right
         fill_steps = math.ceil(self.height / self.thickness)
-
-        self.pause = 0.01
 
         for y in range(0, fill_steps):
             pos_y = y * self.thickness
