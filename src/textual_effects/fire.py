@@ -33,6 +33,28 @@ class Fire(Container, PaddingMixin):
     # The Label isn't based on the whole buffer, any empty lines at the top
     # aren't included to keep transparency happening until the burn has consumed
     # the whole screen.
+    """
+    Simulates fire burning on the screen. Starts as a series of single pixel
+    emitters which then "grow" the flame.
+
+    :param owner: widget being overlayed, used for sizing calculations
+    :param pause: Amount of time to wait between frames, defaults to 0.05
+        seconds
+    :param callback: Optional function to call before finishing the effect
+    :param pad_left: left padding on widget, useful if owner has a border
+        you don't want covered by the effect
+    :param pad_right: right padding on widget
+    :param pad_top: top padding on widget
+    :param pad_bottom: bottom padding on widget
+    :param spot: how hot the emitter values are, effects flame growth,
+        defaults to 60
+    :param intensity: random percentage for a new emitter, defaults to 0.80
+    :param frames_after_consumption: how long after filling the screen should
+        the fire continue. Defaults to 20 frames
+    :param percentage_cooling_spots: percentage of pixels to cool off, allows
+        for flow effect of the flame. Defaults to 0.02
+
+    """
 
     DEFAULT_CSS = """
         Fire {
@@ -62,29 +84,6 @@ class Fire(Container, PaddingMixin):
     def __init__(self, owner, pause=0.05, callback=None, pad_left=0,
             pad_right=0, pad_top=0, pad_bottom=0, spot=60, intensity=0.8,
             frames_after_consumption=20, percentage_cooling_spots=0.02):
-        """
-        Simulates fire burning on the screen. Starts as a series of single
-        pixel emitters which then "grow" the flame.
-
-        :param owner: widget being overlayed, used for sizing calculations
-        :param pause: Amount of time to wait between frames, defaults to 0.05
-            seconds
-        :param callback: Optional function to call before finishing the effect
-        :param pad_left: left padding on widget, useful if owner has a border
-            you don't want covered by the effect
-        :param pad_right: right padding on widget
-        :param pad_top: top padding on widget
-        :param pad_bottom: bottom padding on widget
-        :param spot: how hot the emitter values are, effects flame growth,
-            defaults to 60
-        :param intensity: random percentage for a new emitter, defaults to
-            0.80
-        :param frames_after_consumption: how long after filling the screen
-            should the fire continue. Defaults to 20 frames
-        :param percentage_cooling_spots: percentage of pixels to cool off,
-            allows for flow effect of the flame. Defaults to 0.02
-
-        """
         super().__init__()
         self.set_padding(owner, pad_left, pad_right, pad_top, pad_bottom)
 

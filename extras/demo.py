@@ -1,4 +1,4 @@
-# demo.py
+#!/usr/bin/env python
 import asyncio
 
 from textual.app import App, ComposeResult

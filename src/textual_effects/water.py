@@ -11,36 +11,33 @@ from textual_effects.mixins import PaddingMixin
 # =============================================================================
 
 class Water(Container, PaddingMixin):
+    """Starts with a series of drops of water, then turns into a flow from the
+    top center of the effect, water then fills up from the bottom.  Once the
+    area is flooded, your callback function is called, then the area drains.
+
+    :param owner: Widget being overlayed, used for sizing calculations
+    :param drip_time: How long the dripping phase of the effect should take,
+        this includes the tap flow that follows the drip. Defaults to 2 seconds.
+    :param flood_time: How long the flood and drain portion of the effect
+        should take. Defaults to 1 second.
+    :param color: Color of the curtain. Defaults to "#00A5F4", which is the
+        colour of the bottom of the default drop character on a macOS
+    :param drop_char: Character to use as the drop image. Defaults to the drop
+        emoji, (U+1F4A7). Note that the background color of the drop is set to
+        None so a space won't show up, use a block instead.
+    :param drop_sets: Before the screen starts to flood a series of increasing
+        drops is shown (1, 2, 3...) as sets. This number determines how many
+        sets to show before starting the fill.  Defaults to 3 sets.
+    :param callback: Optional function to call before finishing the effect
+    :param pad_left: left padding on widget, useful if owner has a border you
+        don't want covered by the effect
+    :param pad_right: right padding on widget
+    :param pad_top: top padding on widget
+    :param pad_bottom: bottom padding on widget
+    """
     def __init__(self, owner, drip_time=2, flood_time=1, color="#00A5F4",
             drop_char="💧", drop_sets=3, callback=None, pad_left=0,
             pad_right=0, pad_top=0, pad_bottom=0):
-        """Starts with a series of drops of water, then turns into a flow from
-        the top center of the effect, water then fills up from the bottom.
-        Once the area is flooded, your callback function is called, then the
-        area drains.
-
-        :param owner: Widget being overlayed, used for sizing calculations
-        :param drip_time: How long the dripping phase of the effect should
-            take, this includes the tap flow that follows the drip. Defaults
-            to 2 seconds.
-        :param flood_time: How long the flood and drain portion of the effect
-            should take. Defaults to 1 second.
-        :param color: Color of the curtain. Defaults to "#00A5F4", which is
-            the colour of the bottom of the default drop character on a macOS
-        :param drop_char: Character to use as the drop image. Defaults to the
-            drop emoji, (U+1F4A7). Note that the background color of the drop
-            is set to None so a space won't show up, use a block instead.
-        :param drop_sets: Before the screen starts to flood a series of
-            increasing drops is shown (1, 2, 3...) as sets. This number
-            determines how many sets to show before starting the fill.
-            Defaults to 3 sets.
-        :param callback: Optional function to call before finishing the effect
-        :param pad_left: left padding on widget, useful if owner has a border
-            you don't want covered by the effect
-        :param pad_right: right padding on widget
-        :param pad_top: top padding on widget
-        :param pad_bottom: bottom padding on widget
-        """
         super().__init__()
         self.set_padding(owner, pad_left, pad_right, pad_top, pad_bottom)
 

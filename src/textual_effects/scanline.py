@@ -12,27 +12,27 @@ from textual_effects.mixins import PaddingMixin
 # =============================================================================
 
 class Scanline(Container, PaddingMixin):
+    """Draws a line from left to right until it hits the edge, then moves down
+    a line and starts again. Once the screen is filled the `callback` function
+    gets called, then the effect empties from top to bottom.
+
+    :param owner: Widget being overlayed, used for sizing calculations
+    :param thickness: Thickness of the line
+    :param cursor_color: Color of the lead cursor that moves along. Defaults
+        to "green"
+    :param fill_color: Color of the fill line. Defaults to "black"
+    :param seconds: How long the effect should take. Defaults to 1.
+    :param pause: Delay between frames (if given, `seconds` is ignored)
+    :param callback: Optional function to call before finishing the effect
+    :param pad_left: left padding on widget, useful if owner has a border you
+        don't want covered by the effect
+    :param pad_right: right padding on widget
+    :param pad_top: top padding on widget
+    :param pad_bottom: bottom padding on widget
+    """
     def __init__(self, owner, thickness=1, cursor_color="green",
             fill_color="black", seconds=1, pause=None, callback=None,
             pad_left=0, pad_right=0, pad_top=0, pad_bottom=0):
-        """Draws a line from left to right until it hits the edge, then moves
-        down a line and starts again. Once the screen is filled the `callback`
-        function gets called, then the effect empties from top to bottom.
-
-        :param owner: Widget being overlayed, used for sizing calculations
-        :param thickness: Thickness of the line
-        :param cursor_color: Color of the lead cursor that moves along. Defaults
-            to "green"
-        :param fill_color: Color of the fill line. Defaults to "black"
-        :param seconds: How long the effect should take. Defaults to 1.
-        :param pause: Delay between frames (if given, `seconds` is ignored)
-        :param callback: Optional function to call before finishing the effect
-        :param pad_left: left padding on widget, useful if owner has a border
-            you don't want covered by the effect
-        :param pad_right: right padding on widget
-        :param pad_top: top padding on widget
-        :param pad_bottom: bottom padding on widget
-        """
         super().__init__()
         self.set_padding(owner, pad_left, pad_right, pad_top, pad_bottom)
 

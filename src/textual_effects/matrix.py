@@ -61,22 +61,21 @@ class MatrixTrail:
 
 
 class Matrix(Container, PaddingMixin):
+    """Drops Matrix style green text lines from the top to fill the screen,
+    calls your callback function, then the effect drops off the screen.
+
+    :param owner: widget being overlayed, used for sizing calculations
+    :param seconds: How long the effect should take. Defaults to 1.
+    :param pause: Delay between frames (if given, `seconds` is ignored)
+    :param callback: Optional function to call before finishing the effect
+    :param pad_left: left padding on widget, useful if owner has a border you
+        don't want covered by the effect
+    :param pad_right: right padding on widget
+    :param pad_top: top padding on widget
+    :param pad_bottom: bottom padding on widget
+    """
     def __init__(self, owner, seconds=1, pause=None, callback=None,
             pad_left=0, pad_right=0, pad_top=0, pad_bottom=0):
-        """Drops Matrix style green text lines from the top to fill the
-        screen, calls your callback function, then the effect drops off the
-        screen.
-
-        :param owner: widget being overlayed, used for sizing calculations
-        :param seconds: How long the effect should take. Defaults to 1.
-        :param pause: Delay between frames (if given, `seconds` is ignored)
-        :param callback: Optional function to call before finishing the effect
-        :param pad_left: left padding on widget, useful if owner has a border
-            you don't want covered by the effect
-        :param pad_right: right padding on widget
-        :param pad_top: top padding on widget
-        :param pad_bottom: bottom padding on widget
-        """
         super().__init__()
         self.set_padding(owner, pad_left, pad_right, pad_top, pad_bottom)
 
