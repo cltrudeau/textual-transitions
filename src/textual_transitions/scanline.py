@@ -5,7 +5,7 @@ import math
 from textual.containers import Container
 from textual.widgets import Label
 
-from textual_effects.mixins import PaddingMixin
+from textual_transitions.mixins import PaddingMixin
 
 # =============================================================================
 # Scanline
@@ -23,7 +23,8 @@ class Scanline(Container, PaddingMixin):
     :param fill_color: Color of the fill line. Defaults to "black"
     :param seconds: How long the effect should take. Defaults to 1.
     :param pause: Delay between frames (if given, `seconds` is ignored)
-    :param callback: Optional function to call before finishing the effect
+    :param callback: Optional function to call at the midpoint of the effect
+    :param post_callback: Optional function to call after finishing the effect
     :param pad_left: left padding on widget, useful if owner has a border you
         don't want covered by the effect
     :param pad_right: right padding on widget
@@ -40,6 +41,7 @@ class Scanline(Container, PaddingMixin):
         self.cursor_color = cursor_color
         self.fill_color = fill_color
         self.callback = callback
+        self.post_callback = post_callback
 
         if pause is not None:
             self.pause = pause
@@ -131,3 +133,6 @@ class Scanline(Container, PaddingMixin):
                 await asyncio.sleep(self.pause)
 
         self.remove()
+
+        if self.post_callback is not None:
+            await self.post_callback()

@@ -4,7 +4,7 @@ import asyncio
 from textual.containers import Container
 from textual.widgets import Label
 
-from textual_effects.mixins import PaddingMixin
+from textual_transitions.mixins import PaddingMixin
 
 # =============================================================================
 # Water
@@ -28,7 +28,8 @@ class Water(Container, PaddingMixin):
     :param drop_sets: Before the screen starts to flood a series of increasing
         drops is shown (1, 2, 3...) as sets. This number determines how many
         sets to show before starting the fill.  Defaults to 3 sets.
-    :param callback: Optional function to call before finishing the effect
+    :param callback: Optional function to call at the midpoint of the effect
+    :param post_callback: Optional function to call after finishing the effect
     :param pad_left: left padding on widget, useful if owner has a border you
         don't want covered by the effect
     :param pad_right: right padding on widget
@@ -45,6 +46,7 @@ class Water(Container, PaddingMixin):
         self.drop_char = drop_char
         self.drop_sets = drop_sets
         self.callback = callback
+        self.post_callback = post_callback
 
         # Calculate pauses; each set of drops has to travel the height, then a
         # bit extra for the tap
@@ -151,3 +153,6 @@ class Water(Container, PaddingMixin):
             await asyncio.sleep(self.flood_pause)
 
         self.remove()
+
+        if self.post_callback is not None:
+            await self.post_callback()

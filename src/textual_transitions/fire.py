@@ -6,7 +6,7 @@ from statistics import mean
 from textual.containers import Container
 from textual.widgets import Label
 
-from textual_effects.mixins import PaddingMixin
+from textual_transitions.mixins import PaddingMixin
 
 # =============================================================================
 # Fire
@@ -40,7 +40,8 @@ class Fire(Container, PaddingMixin):
     :param owner: widget being overlayed, used for sizing calculations
     :param pause: Amount of time to wait between frames, defaults to 0.05
         seconds
-    :param callback: Optional function to call before finishing the effect
+    :param callback: Optional function to call at the midpoint of the effect
+    :param post_callback: Optional function to call after finishing the effect
     :param pad_left: left padding on widget, useful if owner has a border
         you don't want covered by the effect
     :param pad_right: right padding on widget
@@ -88,6 +89,7 @@ class Fire(Container, PaddingMixin):
         self.set_padding(owner, pad_left, pad_right, pad_top, pad_bottom)
 
         self.callback = callback
+        self.post_callback = post_callback
 
         self.pause = pause
         self.spot = spot
@@ -210,3 +212,6 @@ class Fire(Container, PaddingMixin):
             await self.callback()
 
         self.remove()
+
+        if self.post_callback is not None:
+            await self.post_callback()

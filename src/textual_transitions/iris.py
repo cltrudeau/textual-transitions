@@ -4,7 +4,7 @@ import asyncio
 from textual.containers import CenterMiddle
 from textual.widgets import Label
 
-from textual_effects.mixins import PaddingMixin
+from textual_transitions.mixins import PaddingMixin
 
 # =============================================================================
 # Iris
@@ -21,7 +21,8 @@ class Iris(CenterMiddle, PaddingMixin):
     :param seconds: How long the effect should take. Defaults to 1.
     :param pause: Delay between frames (if given, `seconds` is ignored)
     :param color: Color of the iris. Defaults to "black"
-    :param callback: Optional function to call before finishing the effect
+    :param callback: Optional function to call at the midpoint of the effect
+    :param post_callback: Optional function to call after finishing the effect
     :param pad_left: left padding on widget, useful if owner has a border you
         don't want covered by the effect
     :param pad_right: right padding on widget
@@ -35,6 +36,7 @@ class Iris(CenterMiddle, PaddingMixin):
 
         self.color = color
         self.callback = callback
+        self.post_callback = post_callback
 
         # Growing width at twice the rate of height because terminal
         # characters aren't square; adding one to deal with round down
@@ -81,3 +83,6 @@ class Iris(CenterMiddle, PaddingMixin):
             await asyncio.sleep(self.pause)
 
         self.remove()
+
+        if self.post_callback is not None:
+            await self.post_callback()

@@ -6,7 +6,7 @@ from textual.containers import CenterMiddle, Container
 from textual.widgets import Static, Label
 from textual.worker import WorkerState
 
-from textual_effects import (Blinds, Curtain, Drapes, Fire, Iris, Matrix,
+from textual_transitions import (Blinds, Curtain, Drapes, Fire, Iris, Matrix,
     Scanline, Water)
 
 INSTRUCTIONS = """[#AAAAAA]Demos the transition effects found in this library. Each effect has a "before" and "after" state, with a call back which updates the contents of the display widget in between.

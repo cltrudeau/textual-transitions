@@ -4,7 +4,7 @@ import asyncio
 from textual.containers import Container
 from textual.widgets import Label
 
-from textual_effects.mixins import PaddingMixin
+from textual_transitions.mixins import PaddingMixin
 
 # =============================================================================
 # Curtain
@@ -18,7 +18,8 @@ class Curtain(Container, PaddingMixin):
     :param seconds: How long the effect should take. Defaults to 1.
     :param pause: Delay between frames (if given, `seconds` is ignored)
     :param color: Color of the curtain. Defaults to "black"
-    :param callback: Optional function to call before finishing the effect
+    :param callback: Optional function to call at the midpoint of the effect
+    :param post_callback: Optional function to call after finishing the effect
     :param pad_left: left padding on widget, useful if owner has a border
         you don't want covered by the effect
     :param pad_right: right padding on widget
@@ -26,12 +27,14 @@ class Curtain(Container, PaddingMixin):
     :param pad_bottom: bottom padding on widget
     """
     def __init__(self, owner, seconds=1, pause=None, color="black",
-            callback=None, pad_left=0, pad_right=0, pad_top=0, pad_bottom=0):
+            callback=None, post_callback=None, pad_left=0, pad_right=0,
+            pad_top=0, pad_bottom=0):
         super().__init__()
         self.set_padding(owner, pad_left, pad_right, pad_top, pad_bottom)
 
         self.color = color
         self.callback = callback
+        self.post_callback = post_callback
 
         if pause is not None:
             self.pause = pause
@@ -69,3 +72,6 @@ class Curtain(Container, PaddingMixin):
 
         curtain.styles.visibility = "hidden"
         self.remove()
+
+        if self.post_callback is not None:
+            await self.post_callback()

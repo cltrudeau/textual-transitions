@@ -5,7 +5,7 @@ import math
 from textual.containers import Container
 from textual.widgets import Label
 
-from textual_effects.mixins import PaddingMixin
+from textual_transitions.mixins import PaddingMixin
 
 # =============================================================================
 # Blinds
@@ -20,7 +20,8 @@ class Blinds(Container, PaddingMixin):
     :param seconds: How long the effect should take. Defaults to 1.
     :param pause: Delay between frames (if given, `seconds` is ignored)
     :param color: Color of the blinds. Defaults to "black"
-    :param callback: Optional function to call before finishing the effect
+    :param callback: Optional function to call at the midpoint of the effect
+    :param post_callback: Optional function to call after finishing the effect
     :param pad_left: left padding on widget, useful if owner has a border
         you don't want covered by the effect
     :param pad_right: right padding on widget
@@ -36,6 +37,7 @@ class Blinds(Container, PaddingMixin):
         self.num_blinds = num_blinds
         self.color = color
         self.callback = callback
+        self.post_callback = post_callback
 
         self.max_blind_height = math.ceil(self.height / self.num_blinds)
 
@@ -80,3 +82,6 @@ class Blinds(Container, PaddingMixin):
             await asyncio.sleep(self.pause)
 
         self.remove()
+
+        if self.post_callback is not None:
+            await self.post_callback()
