@@ -30,7 +30,7 @@ Installation
 
 .. code-block:: bash
 
-    $ pip install textual-effects
+    $ pip install textual-transitions
 
 .. _quickstart:
 
@@ -115,4 +115,4 @@ Docs & Source
 
 Docs: http://textual_effects.readthedocs.io/en/latest/
 
-Source: https://github.com/cltrudeau/textual-effects
+Source: https://github.com/cltrudeau/textual-transitions
